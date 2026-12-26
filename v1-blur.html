@@ -2698,6 +2698,43 @@
       overflow: hidden !important;
     }
   </style>
+  <style id="lyrics-dock-fix">
+    /* Keep lyrics sleekly tucked at bottom-left, never covering photo captions or music toggle */
+    .am-lyrics-dock {
+      left: max(12px, calc(50% - 228px)) !important;
+      bottom: calc(12px + env(safe-area-inset-bottom, 0px)) !important;
+      transform: translateY(18px) !important;
+      width: calc(min(100vw, 456px) - 118px) !important;
+      max-width: 340px !important;
+      padding: 7px 12px 8px !important;
+      border-radius: 18px !important;
+    }
+    .am-lyrics-dock.show {
+      transform: translateY(0) !important;
+    }
+    .am-lyrics-dock.minimized {
+      width: auto !important;
+      max-width: calc(min(100vw, 456px) - 118px) !important;
+      padding: 6px 12px !important;
+    }
+    .am-lyrics-viewport {
+      min-height: 40px !important;
+      gap: 1px !important;
+      text-align: left !important;
+    }
+    .am-line-prev,
+    .am-line-next {
+      font-size: 0.65rem !important;
+      line-height: 1.2 !important;
+    }
+    .am-line-active {
+      font-size: 0.85rem !important;
+      line-height: 1.25 !important;
+    }
+    .memory-card {
+      scroll-margin-bottom: 84px !important;
+    }
+  </style>
 </head>
 <body>
 
