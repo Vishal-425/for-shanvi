@@ -2590,6 +2590,95 @@
     .bokeh-orb {
       filter: blur(18px) !important;
     }
+        /* ========== APPLE MUSIC-STYLE SYNCED LYRICS OVERLAY (V1) ========== */
+    .am-lyrics-dock {
+      position: fixed;
+      left: 50%;
+      bottom: 72px;
+      transform: translateX(-50%) translateY(18px);
+      width: calc(100% - 28px);
+      max-width: 440px;
+      z-index: 420;
+      padding: 12px 18px 13px;
+      border-radius: 22px;
+      background: linear-gradient(180deg, rgba(20, 4, 34, 0.56) 0%, rgba(12, 2, 22, 0.72) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(22px) saturate(1.4);
+      -webkit-backdrop-filter: blur(22px) saturate(1.4);
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .am-lyrics-dock.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+      pointer-events: auto;
+    }
+    .am-lyrics-dock.minimized {
+      width: auto;
+      max-width: 240px;
+      padding: 7px 14px;
+      border-radius: 50px;
+    }
+    .am-lyrics-viewport {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      text-align: center;
+      min-height: 62px;
+      justify-content: center;
+      transition: opacity 0.25s ease;
+    }
+    .am-lyrics-dock.minimized .am-lyrics-viewport {
+      min-height: 0;
+      gap: 0;
+    }
+    .am-lyrics-dock.minimized .am-line-prev,
+    .am-lyrics-dock.minimized .am-line-next {
+      display: none;
+    }
+    .am-line {
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-weight: 600;
+      line-height: 1.28;
+      letter-spacing: -0.01em;
+      transition: all 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .am-line-prev,
+    .am-line-next {
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.36);
+      filter: blur(1.1px);
+      transform: scale(0.95);
+    }
+    .am-line-active {
+      font-size: 1.02rem;
+      color: #ffffff;
+      text-shadow: 0 0 18px rgba(255, 224, 150, 0.42), 0 0 32px rgba(255, 77, 141, 0.32);
+      transform: scale(1.02);
+      filter: blur(0);
+    }
+    .am-lyrics-dock.minimized .am-line-active {
+      font-size: 0.82rem;
+    }
+    .am-line-active .am-sweep {
+      background: linear-gradient(90deg, #fff5c8 0%, #ffffff var(--lyric-prog, 0%), rgba(255, 255, 255, 0.42) calc(var(--lyric-prog, 0%) + 12%), rgba(255, 255, 255, 0.38) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .am-line-pop {
+      animation: amLineRise 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes amLineRise {
+      0%   { opacity: 0.25; transform: translateY(8px) scale(0.96); filter: blur(2px); }
+      100% { opacity: 1; transform: translateY(0) scale(1.02); filter: blur(0); }
+    }
     /* ========== SCROLLBAR ========== */
     ::-webkit-scrollbar { width: 4px; }
     ::-webkit-scrollbar-track { background: transparent; }
@@ -3041,6 +3130,15 @@ With all my love,</p>
     <div class="silk-lightbox-inner" onclick="event.stopPropagation()">
       <button class="silk-lightbox-close" onclick="closeSilkModal()" aria-label="Close">&times;</button>
       <img class="silk-lightbox-img" id="silkLightboxImg" src="" alt="Dairy Milk Silk Oreo" />
+    </div>
+  </div>
+
+    <!-- Apple Music-Style Synced Lyrics Dock (V1 — Tap to Minimize/Expand) -->
+  <div class="am-lyrics-dock" id="amLyricsDock" onclick="this.classList.toggle('minimized')" title="Tap to expand/minimize">
+    <div class="am-lyrics-viewport">
+      <div class="am-line am-line-prev" id="amLinePrev"></div>
+      <div class="am-line am-line-active" id="amLineActive"><span class="am-sweep" id="amLineSweep"></span></div>
+      <div class="am-line am-line-next" id="amLineNext"></div>
     </div>
   </div>
 
@@ -4343,6 +4441,143 @@ With all my love,</p>
       })();
       window.addEventListener('load', () => { scaleHiDPI('petalCanvas'); scaleHiDPI('particleCanvas'); });
       window.addEventListener('resize', () => { scaleHiDPI('petalCanvas'); scaleHiDPI('particleCanvas'); });
+    })();
+  </script>
+  <script>
+    // ─── Apple Music-Style Synced Lyrics Engine (V1) ──────────
+    // Timestamps match exact audio playback (bg: starts at 110s; photo clips: 0–20s).
+    // Swap any line text freely inside LYRICS_DATA below!
+    (function () {
+      const LYRICS_DATA = {
+        bg: [
+          { t: 110, text: 'Some feelings feel like golden light…' },
+          { t: 116, text: 'Every room turns warm when you smile' },
+          { t: 123, text: 'Right where I always hoped to be' },
+          { t: 130, text: 'Staying close, just you and me' },
+          { t: 137, text: 'Quiet magic, soft and true' },
+          { t: 145, text: 'Every moment leads back to you' },
+          { t: 154, text: 'Hold this feeling through the night' },
+          { t: 162, text: 'Everything feels effortlessly right' },
+          { t: 170, text: 'Still my favourite place to stay' },
+          { t: 180, text: 'Always grateful you’re this way ✨' },
+        ],
+        '1': [
+          { t: 0,  text: 'All these colours glowing bright…' },
+          { t: 5,  text: 'Still my eyes went straight to yours' },
+          { t: 10, text: 'Softest smile amidst the rush' },
+          { t: 15, text: 'A moment I’ll keep forever 💜' },
+        ],
+        '2': [
+          { t: 0,  text: 'Try to hide behind your hand…' },
+          { t: 5,  text: 'That smile still finds a way through' },
+          { t: 10, text: 'Pink evening walls and gentle breeze' },
+          { t: 15, text: 'Everything feels sweet with you 🌸' },
+        ],
+        '3': [
+          { t: 0,  text: 'Caught right in the middle of a laugh…' },
+          { t: 5,  text: 'Acting shy won’t fool me now' },
+          { t: 10, text: 'Pure chaos and the cutest energy' },
+          { t: 15, text: 'Evidence saved forever 😂' },
+        ],
+        '4': [
+          { t: 0,  text: 'Soft hair drifting in the light…' },
+          { t: 5,  text: 'Straight out of a daydream, honestly' },
+          { t: 10, text: 'Effortless charm, peaceful grace' },
+          { t: 15, text: 'Unforgettable every single time ✨' },
+        ],
+        '5': [
+          { t: 0,  text: 'That same sweet smile from way back…' },
+          { t: 5,  text: 'Nothing’s changed, still just as warm' },
+          { t: 10, text: 'Simple, genuine, pure gold' },
+          { t: 15, text: 'Still my favourite sight today 🌸' },
+        ],
+        '6': [
+          { t: 0,  text: 'Cool shades, zero effort needed…' },
+          { t: 5,  text: 'Already charming without trying' },
+          { t: 10, text: 'Still sneaking in a playful smirk' },
+          { t: 15, text: 'Nobody pulls it off like you 😎' },
+        ],
+        '7': [
+          { t: 0,  text: 'Painted skies and bursts of colour…' },
+          { t: 5,  text: 'Brightest laughter in the crowd' },
+          { t: 10, text: 'Glowing warmer than the sun' },
+          { t: 15, text: 'Still the first one I noticed 🌈' },
+        ],
+        '8': [
+          { t: 0,  text: 'Eyes closed, quiet little laugh…' },
+          { t: 5,  text: 'If happiness ever had a face' },
+          { t: 10, text: 'Soft, honest, completely real' },
+          { t: 15, text: 'It would look just like this 💖' },
+        ],
+      };
+
+      const TRACK_MAP = {
+        bg: 'bgMusic',
+        '1': 'photoTrack-1', '2': 'photoTrack-2', '3': 'photoTrack-3', '4': 'photoTrack-4',
+        '5': 'photoTrack-5', '6': 'photoTrack-6', '7': 'photoTrack-7', '8': 'photoTrack-8',
+      };
+
+      const dock = document.getElementById('amLyricsDock');
+      const prevEl = document.getElementById('amLinePrev');
+      const activeEl = document.getElementById('amLineActive');
+      const sweepEl = document.getElementById('amLineSweep');
+      const nextEl = document.getElementById('amLineNext');
+      if (!dock || !sweepEl) return;
+
+      let lastKey = '';
+      let lastIdx = -1;
+
+      function getActiveAudio() {
+        const voice = document.getElementById('favVoiceAudio');
+        if (voice && !voice.paused) return null; // hide lyrics during voice note
+        for (const key of Object.keys(TRACK_MAP)) {
+          const el = document.getElementById(TRACK_MAP[key]);
+          if (el && !el.paused && el.volume > 0.08) {
+            return { key, el };
+          }
+        }
+        return null;
+      }
+
+      function tickLyrics() {
+        const overlay = document.getElementById('welcomeOverlay');
+        const hiddenByWelcome = overlay && !overlay.classList.contains('leaving') && !overlay.classList.contains('gone');
+        const cur = hiddenByWelcome ? null : getActiveAudio();
+
+        if (!cur || !LYRICS_DATA[cur.key]) {
+          dock.classList.remove('show');
+          lastIdx = -1;
+          requestAnimationFrame(tickLyrics);
+          return;
+        }
+
+        dock.classList.add('show');
+        const lines = LYRICS_DATA[cur.key];
+        const t = cur.el.currentTime;
+
+        let idx = 0;
+        for (let i = 0; i < lines.length; i++) {
+          if (t >= lines[i].t) idx = i;
+        }
+
+        const lineStart = lines[idx].t;
+        const lineEnd = idx + 1 < lines.length ? lines[idx + 1].t : lineStart + 5;
+        const prog = Math.max(0, Math.min(100, ((t - lineStart) / Math.max(0.5, lineEnd - lineStart)) * 100));
+        sweepEl.style.setProperty('--lyric-prog', prog.toFixed(1) + '%');
+
+        if (cur.key !== lastKey || idx !== lastIdx) {
+          lastKey = cur.key;
+          lastIdx = idx;
+          prevEl.textContent = idx > 0 ? lines[idx - 1].text : '';
+          sweepEl.textContent = lines[idx].text;
+          nextEl.textContent = idx + 1 < lines.length ? lines[idx + 1].text : '';
+          activeEl.classList.remove('am-line-pop');
+          void activeEl.offsetWidth;
+          activeEl.classList.add('am-line-pop');
+        }
+        requestAnimationFrame(tickLyrics);
+      }
+      requestAnimationFrame(tickLyrics);
     })();
   </script>
 </body>
