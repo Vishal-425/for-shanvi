@@ -2687,10 +2687,8 @@
 </head>
 <body>
 <style>
-  /* Full-screen Cinematic Glimpse Reveal */
-  body.gate-locked {
-    overflow: hidden !important;
-  }
+  /* Full-screen Liquid Glass Fan Reveal */
+  body.gate-locked { overflow: hidden !important; }
   body.gate-locked #welcomeOverlay,
   body.gate-locked .page,
   body.gate-locked main,
@@ -2707,16 +2705,27 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    background: radial-gradient(circle at 50% 35%, #2b063f 0%, #100018 58%, #040008 100%);
+    background: radial-gradient(circle at 50% 40%, #24053a 0%, #07000e 72%);
     color: #fff6fa;
     font-family: inherit;
     overflow: hidden;
-    transition: opacity 0.7s ease, transform 0.7s ease;
+    transition: opacity 0.65s ease, transform 0.65s ease;
   }
   #timeGate.gate-done {
     opacity: 0;
     transform: scale(1.05);
     pointer-events: none;
+  }
+
+  .gate-grain {
+    position: absolute;
+    inset: -10%;
+    z-index: 35;
+    pointer-events: none;
+    opacity: 0.18;
+    background-image: radial-gradient(rgba(255,255,255,0.6) 0.6px, transparent 0.6px);
+    background-size: 4px 4px;
+    mix-blend-mode: overlay;
   }
 
   .gate-stars {
@@ -2738,288 +2747,108 @@
     50% { opacity: 0.95; transform: scale(1.3); }
   }
 
-  .gate-aura {
-    position: absolute;
-    width: 340px;
-    height: 340px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(255, 92, 168, 0.28) 0%, rgba(168, 85, 247, 0.12) 45%, transparent 72%);
-    filter: blur(22px);
-    animation: gatePulse 3.5s ease-in-out infinite;
-    pointer-events: none;
-  }
-  @keyframes gatePulse {
-    0%, 100% { transform: scale(0.92); opacity: 0.7; }
-    50% { transform: scale(1.18); opacity: 1; }
-  }
-
   .gate-content {
     position: relative;
-    z-index: 2;
+    z-index: 42;
     text-align: center;
     padding: 28px 20px;
     max-width: 420px;
     width: 92%;
-    transition: opacity 0.25s ease, transform 0.25s ease;
+    transition: opacity 0.22s ease, transform 0.22s ease;
   }
   .gate-content.hide-timer {
     opacity: 0;
     transform: scale(0.92);
     pointer-events: none;
   }
-
   .gate-kicker {
-    font-size: 11px;
-    letter-spacing: 0.34em;
-    text-transform: uppercase;
-    color: rgba(255, 214, 232, 0.8);
-    margin-bottom: 14px;
+    font-size: 11px; letter-spacing: 0.34em; text-transform: uppercase;
+    color: rgba(255, 214, 232, 0.8); margin-bottom: 14px;
   }
   .gate-title {
-    font-size: clamp(26px, 6.8vw, 34px);
-    font-weight: 700;
-    line-height: 1.25;
-    margin: 0 0 8px;
+    font-size: clamp(26px, 6.8vw, 34px); font-weight: 700; line-height: 1.25; margin: 0 0 8px;
     background: linear-gradient(120deg, #fff5fa, #ff9fd0, #ffd88a, #fff5fa);
     background-size: 220% auto;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     animation: gateShimmer 4.5s linear infinite;
   }
-  @keyframes gateShimmer {
-    0% { background-position: 0% center; }
-    100% { background-position: 220% center; }
-  }
-  .gate-sub {
-    font-size: 14px;
-    color: rgba(255, 224, 239, 0.75);
-    margin: 0 0 30px;
-  }
-
-  .gate-clock {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    margin-bottom: 26px;
-  }
+  @keyframes gateShimmer { 0% { background-position: 0% center; } 100% { background-position: 220% center; } }
+  .gate-sub { font-size: 14px; color: rgba(255, 224, 239, 0.75); margin: 0 0 30px; }
+  .gate-clock { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 26px; }
   .gate-unit {
-    min-width: 78px;
-    padding: 16px 10px 12px;
-    border-radius: 18px;
-    background: linear-gradient(160deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.03));
-    border: 1px solid rgba(255, 190, 224, 0.28);
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.18);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    min-width: 78px; padding: 16px 10px 12px; border-radius: 18px;
+    background: linear-gradient(160deg, rgba(255,255,255,0.11), rgba(255,255,255,0.03));
+    border: 1px solid rgba(255,190,224,0.28);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.18);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
   }
   .gate-num {
-    font-size: clamp(32px, 8.5vw, 44px);
-    font-weight: 800;
-    line-height: 1;
-    font-variant-numeric: tabular-nums;
-    color: #fff;
+    font-size: clamp(32px, 8.5vw, 44px); font-weight: 800; line-height: 1;
+    font-variant-numeric: tabular-nums; color: #fff;
     text-shadow: 0 0 18px rgba(255, 120, 190, 0.65);
   }
-  .gate-lbl {
-    margin-top: 6px;
-    font-size: 10px;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: rgba(255, 200, 228, 0.72);
+  .gate-lbl { margin-top: 6px; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,200,228,0.72); }
+  .gate-colon { font-size: 28px; font-weight: 700; color: rgba(255,175,215,0.85); animation: gateColon 1s ease-in-out infinite; margin-top: -16px; }
+  @keyframes gateColon { 0%, 100% { opacity: 1; } 50% { opacity: 0.28; } }
+  .gate-date { font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,218,170,0.78); }
+
+  /* Liquid Glass Fan Stage */
+  #gfStage {
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    perspective: 1000px; z-index: 10; pointer-events: none;
   }
-  .gate-colon {
-    font-size: 28px;
-    font-weight: 700;
-    color: rgba(255, 175, 215, 0.85);
-    animation: gateColon 1s ease-in-out infinite;
-    margin-top: -16px;
+  .gf-card {
+    position: absolute; width: min(40vw, 175px); aspect-ratio: 3/4; border-radius: 20px;
+    overflow: hidden; border: 1.5px solid rgba(255,255,255,0.65);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.65), inset 0 0 24px rgba(255,255,255,0.28);
+    transform-origin: 50% 130%; opacity: 0; will-change: transform, opacity;
   }
-  @keyframes gateColon {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.28; }
+  .gf-card img {
+    width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block;
+    filter: brightness(1.08) saturate(1.22) contrast(1.08) blur(0.8px);
   }
-  .gate-date {
-    font-size: 12px;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: rgba(255, 218, 170, 0.78);
+  .gf-card::after {
+    content: ""; position: absolute; inset: -40%;
+    background: linear-gradient(125deg, transparent 35%, rgba(255,255,255,0.48) 50%, rgba(255,140,220,0.3) 58%, transparent 68%);
+    mix-blend-mode: screen;
+    animation: prismSweep 0.9s ease-out forwards;
+  }
+  @keyframes prismSweep { from { transform: translateX(-45%); } to { transform: translateX(45%); } }
+  .gf-card.go { animation: fanOut 1.05s cubic-bezier(.16,1,.3,1) forwards; }
+  @keyframes fanOut {
+    0%   { opacity: 0; transform: rotate(0deg) translateY(80px) scale(0.5); filter: blur(8px); }
+    34%  { opacity: 0.94; transform: rotate(var(--ang)) translateY(-25px) scale(1); filter: blur(0.5px); }
+    72%  { opacity: 0.92; transform: rotate(calc(var(--ang) * 1.15)) translateY(-35px) scale(1.03); }
+    100% { opacity: 0; transform: rotate(calc(var(--ang) * 2)) translateY(-160px) scale(0.75); filter: blur(12px); }
   }
 
-  /* Fast Glimpse Montage Stage */
-  #gateRevealStage {
-    position: absolute;
-    inset: 0;
-    z-index: 5;
-    display: none;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-    perspective: 1000px;
-    background: radial-gradient(circle at center, #38064d 0%, #100018 65%, #020005 100%);
+  .gf-flash {
+    position: absolute; inset: 0; z-index: 40; pointer-events: none; opacity: 0;
+    background: radial-gradient(circle, #fff 0%, #ffd8ef 45%, #ff63ad 100%);
   }
-  #gateRevealStage.active {
-    display: flex;
-  }
+  .gf-flash.go { animation: gfFlashPop 0.38s cubic-bezier(.16,1,.3,1) forwards; }
+  @keyframes gfFlashPop { 0% { opacity: 0; } 18% { opacity: 0.94; } 100% { opacity: 0; } }
 
-  .reveal-flash {
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(circle, #ffffff 0%, #ffd8ef 40%, #ff79be 100%);
-    opacity: 0;
-    pointer-events: none;
-    z-index: 20;
+  .gf-finale {
+    position: relative; z-index: 30; text-align: center; padding: 0 24px;
+    opacity: 0; transform: scale(0.8); pointer-events: none;
   }
-  .reveal-flash.boom {
-    animation: flashBoom 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  .gf-finale.go { animation: gfFinaleIn 0.95s cubic-bezier(.16,1,.3,1) forwards; }
+  @keyframes gfFinaleIn {
+    0%   { opacity: 0; transform: scale(0.74); filter: blur(10px); }
+    40%  { opacity: 1; transform: scale(1.03); filter: blur(0); }
+    78%  { opacity: 1; transform: scale(1); }
+    100% { opacity: 0; transform: scale(1.1); filter: blur(6px); }
   }
-  @keyframes flashBoom {
-    0% { opacity: 0; }
-    20% { opacity: 0.88; }
-    100% { opacity: 0; }
-  }
-
-  .reveal-photo-card {
-    position: absolute;
-    width: min(68vw, 275px);
-    aspect-ratio: 3 / 4;
-    border-radius: 20px;
-    overflow: hidden;
-    border: 2px solid rgba(255, 224, 185, 0.55);
-    box-shadow: 0 22px 60px rgba(0, 0, 0, 0.78), 0 0 36px rgba(255, 110, 185, 0.48);
-    opacity: 0;
-    will-change: transform, opacity, filter;
-  }
-  .reveal-photo-card::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(circle at center, rgba(255,190,225,0.08) 0%, rgba(16,0,28,0.58) 100%);
-    pointer-events: none;
-  }
-  .reveal-photo-card img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center top;
-    display: block;
-    filter: blur(2.6px) saturate(1.18) contrast(1.06);
-  }
-  .reveal-photo-card.show {
-    animation: glimpseShot 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  }
-  @keyframes glimpseShot {
-    0% {
-      opacity: 0;
-      transform: translate3d(var(--tx, 0px), var(--ty, 30px), -320px) scale(0.6) rotate(var(--r, -10deg));
-      filter: blur(10px) brightness(1.45);
-    }
-    30% {
-      opacity: 0.86;
-      transform: translate3d(0, 0, 0) scale(1.04) rotate(0deg);
-      filter: blur(2px) brightness(1.12);
-    }
-    100% {
-      opacity: 0;
-      transform: translate3d(calc(var(--tx, 0px) * -0.7), -22px, 280px) scale(1.42) rotate(calc(var(--r, 8deg) * 0.6));
-      filter: blur(12px) brightness(1.65);
-    }
-  }
-
-  .reveal-mosaic {
-    position: absolute;
-    inset: 0;
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    grid-template-rows: repeat(2, 1fr);
-    gap: 8px;
-    padding: 12px;
-    opacity: 0;
-    transform: scale(1.16);
-    z-index: 6;
-    pointer-events: none;
-  }
-  .reveal-mosaic.show {
-    animation: mosaicGlimpse 1.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  }
-  .reveal-mosaic img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center top;
-    border-radius: 14px;
-    border: 1px solid rgba(255, 225, 240, 0.3);
-    filter: blur(5px) brightness(0.58) saturate(1.2);
-    box-shadow: 0 10px 26px rgba(0,0,0,0.6);
-  }
-  @keyframes mosaicGlimpse {
-    0% { opacity: 0; transform: scale(1.26); }
-    30% { opacity: 0.78; transform: scale(1.0); }
-    72% { opacity: 0.68; transform: scale(1.04); }
-    100% { opacity: 0; transform: scale(1.15); }
-  }
-
-  .reveal-spark {
-    position: absolute;
-    width: 5px;
-    height: 5px;
-    border-radius: 50%;
-    background: radial-gradient(circle, #fff 0%, #ffd87a 55%, #ff6eb4 100%);
-    box-shadow: 0 0 12px rgba(255, 210, 120, 0.95);
-    pointer-events: none;
-    z-index: 15;
-    animation: sparkBurst var(--sd, 0.9s) cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  }
-  @keyframes sparkBurst {
-    0% { opacity: 1; transform: translate(0, 0) scale(1.2); }
-    100% { opacity: 0; transform: translate(var(--sx, 120px), var(--sy, -120px)) scale(0.1); }
-  }
-
-  .reveal-finale {
-    position: relative;
-    z-index: 18;
-    text-align: center;
-    padding: 0 24px;
-    opacity: 0;
-    transform: scale(0.84);
-  }
-  .reveal-finale.show {
-    animation: finaleRise 1.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  }
-  @keyframes finaleRise {
-    0% { opacity: 0; transform: scale(0.75); filter: blur(10px); }
-    28% { opacity: 1; transform: scale(1.03); filter: blur(0px); }
-    74% { opacity: 1; transform: scale(1); filter: blur(0px); }
-    100% { opacity: 0; transform: scale(1.14); filter: blur(8px); }
-  }
-  .reveal-finale-kicker {
-    font-size: 11px;
-    letter-spacing: 0.36em;
-    text-transform: uppercase;
-    color: rgba(255, 224, 175, 0.92);
-    margin-bottom: 10px;
-    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.7);
-  }
-  .reveal-finale-title {
-    font-size: clamp(30px, 8.5vw, 44px);
-    font-weight: 800;
-    line-height: 1.2;
-    margin: 0;
-    color: #fff;
-    text-shadow: 0 0 28px rgba(255, 110, 185, 0.9), 0 4px 24px rgba(0, 0, 0, 0.8);
-  }
-  .reveal-finale-sub {
-    margin-top: 10px;
-    font-size: 14px;
-    color: rgba(255, 232, 244, 0.9);
-    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.8);
+  .gf-finale-kicker { font-size: 11px; letter-spacing: 0.36em; text-transform: uppercase; color: rgba(255,224,175,0.92); margin-bottom: 10px; }
+  .gf-finale-title {
+    font-size: clamp(28px, 8vw, 44px); font-weight: 800; line-height: 1.15; margin: 0;
+    text-shadow: 0 0 28px rgba(255,110,185,0.95), 0 4px 20px rgba(0,0,0,0.85);
   }
 </style>
 
 <div id="timeGate" aria-live="polite">
   <div class="gate-stars" id="gateStars"></div>
-  <div class="gate-aura"></div>
-
   <div class="gate-content" id="gateContent">
     <div class="gate-kicker">✦ Countdown ✦</div>
     <h1 class="gate-title">Happy Birthday Countdown</h1>
@@ -3033,118 +2862,74 @@
     </div>
     <div class="gate-date">✦ Get Ready ✦</div>
   </div>
-
-  <div id="gateRevealStage">
-    <div class="reveal-flash" id="revealFlash"></div>
-    <div class="reveal-mosaic" id="revealMosaic"></div>
-    <div class="reveal-finale" id="revealFinale">
-      <div class="reveal-finale-kicker">✦ It&apos;s Time ✦</div>
-      <h2 class="reveal-finale-title">Happy Birthday, Shanvi ✨</h2>
-      <div class="reveal-finale-sub">Everything inside is waiting for you…</div>
-    </div>
+  <div id="gfStage"></div>
+  <div class="gate-grain"></div>
+  <div class="gf-flash" id="gfFlash"></div>
+  <div class="gf-finale" id="gfFinale">
+    <div class="gf-finale-kicker">✦ It&apos;s Time ✦</div>
+    <h2 class="gf-finale-title">Happy Birthday, Shanvi ✨</h2>
   </div>
 </div>
 
 <script>
   (function() {
     document.body.classList.add('gate-locked');
-
     const gate = document.getElementById('timeGate');
     const content = document.getElementById('gateContent');
-    const stage = document.getElementById('gateRevealStage');
-    const flash = document.getElementById('revealFlash');
-    const mosaic = document.getElementById('revealMosaic');
-    const finale = document.getElementById('revealFinale');
+    const gfStage = document.getElementById('gfStage');
+    const gfFlash = document.getElementById('gfFlash');
+    const gfFinale = document.getElementById('gfFinale');
     const starsEl = document.getElementById('gateStars');
 
-    for (let i = 0; i < 40; i++) {
+    for (let i = 0; i < 36; i++) {
       const s = document.createElement('span');
       s.className = 'gate-star';
-      const size = (Math.random() * 2.5 + 1.2).toFixed(1);
+      const size = (Math.random() * 2.4 + 1.2).toFixed(1);
       s.style.cssText = 'left:' + (Math.random() * 100).toFixed(1) + '%;top:' + (Math.random() * 100).toFixed(1) + '%;width:' + size + 'px;height:' + size + 'px;--d:' + (2 + Math.random() * 3.5).toFixed(1) + 's;animation-delay:' + (Math.random() * 3).toFixed(1) + 's;';
       starsEl.appendChild(s);
     }
 
-    function burstSparks(count) {
-      for (let i = 0; i < count; i++) {
-        const sp = document.createElement('span');
-        sp.className = 'reveal-spark';
-        const angle = (Math.PI * 2 * i) / count + (Math.random() * 0.25);
-        const dist = 90 + Math.random() * 220;
-        sp.style.cssText = 'left:50%;top:50%;--sx:' + (Math.cos(angle) * dist).toFixed(0) + 'px;--sy:' + (Math.sin(angle) * dist).toFixed(0) + 'px;--sd:' + (0.55 + Math.random() * 0.55).toFixed(2) + 's;';
-        stage.appendChild(sp);
-        setTimeout(() => sp.remove(), 1200);
-      }
+    function boom() {
+      gfFlash.classList.remove('go');
+      void gfFlash.offsetWidth;
+      gfFlash.classList.add('go');
     }
 
-    function pulseFlash() {
-      flash.classList.remove('boom');
-      void flash.offsetWidth;
-      flash.classList.add('boom');
-    }
-
-    let revealed = false;
-    function startCinematicReveal() {
-      if (revealed) return;
-      revealed = true;
+    let started = false;
+    function startGlassFan() {
+      if (started) return;
+      started = true;
       if (content) content.classList.add('hide-timer');
 
-      const photoSrcs = Array.from(document.querySelectorAll('.memory-photo')).map(img => img.src).filter(Boolean);
+      const srcs = Array.from(document.querySelectorAll('.memory-photo')).map(img => img.src).filter(Boolean);
+      const spread = [-42, -30, -18, -6, 6, 18, 30, 42];
 
       setTimeout(() => {
-        stage.classList.add('active');
-        pulseFlash();
-        burstSparks(28);
-
-        mosaic.innerHTML = '';
-        photoSrcs.slice(0, 8).forEach(src => {
+        gfStage.innerHTML = '';
+        srcs.slice(0, 8).forEach((src, i) => {
+          const c = document.createElement('div');
+          c.className = 'gf-card';
+          c.style.setProperty('--ang', spread[i % spread.length] + 'deg');
+          c.style.zIndex = String(10 + i);
           const im = document.createElement('img');
-          im.src = src;
-          im.alt = '';
-          mosaic.appendChild(im);
+          im.src = src; im.alt = '';
+          c.appendChild(im);
+          gfStage.appendChild(c);
+          requestAnimationFrame(() => c.classList.add('go'));
         });
+        boom();
 
-        // Fast glimpse montage (160ms apart, soft-blurred split-second flashes)
-        const angles = [-11, 9, -8, 10, -12, 8, -7, 11];
-        const offsets = [
-          [-110, 35], [110, -30], [-95, -45], [100, 40],
-          [-105, 25], [95, -35], [-80, 45], [85, -25]
-        ];
-        const stepMs = 160;
-        photoSrcs.forEach((src, i) => {
-          setTimeout(() => {
-            const card = document.createElement('div');
-            card.className = 'reveal-photo-card';
-            card.style.setProperty('--r', angles[i % angles.length] + 'deg');
-            card.style.setProperty('--tx', offsets[i % offsets.length][0] + 'px');
-            card.style.setProperty('--ty', offsets[i % offsets.length][1] + 'px');
-            card.style.zIndex = String(10 + i);
-            const im = document.createElement('img');
-            im.src = src;
-            im.alt = '';
-            card.appendChild(im);
-            stage.appendChild(card);
-            requestAnimationFrame(() => card.classList.add('show'));
-            if (i % 3 === 0) burstSparks(10);
-            setTimeout(() => card.remove(), 500);
-          }, i * stepMs);
-        });
-
-        const mosaicStart = photoSrcs.length * stepMs + 140;
         setTimeout(() => {
-          pulseFlash();
-          burstSparks(34);
-          mosaic.classList.add('show');
-          finale.classList.add('show');
-        }, mosaicStart);
+          boom();
+          gfFinale.classList.add('go');
+        }, 880);
 
-        const finishAt = mosaicStart + 1220;
         setTimeout(() => {
           document.body.classList.remove('gate-locked');
           gate.classList.add('gate-done');
-          setTimeout(() => gate.remove(), 750);
-        }, finishAt);
-      }, content ? 220 : 80);
+          setTimeout(() => gate.remove(), 700);
+        }, 1780);
+      }, content ? 200 : 80);
     }
 
     const gH = document.getElementById('gH');
@@ -3156,7 +2941,7 @@
       gM.textContent = '00';
       gS.textContent = String(Math.max(0, secsLeft)).padStart(2, '0');
       if (secsLeft <= 0) {
-        startCinematicReveal();
+        startGlassFan();
         return;
       }
       secsLeft--;
@@ -3165,6 +2950,8 @@
     tickPreviewTimer();
   })();
 </script>
+
+
 
 
   <!-- Background Video + Ambient Sparkles + Confetti -->
